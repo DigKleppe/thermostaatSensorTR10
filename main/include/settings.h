@@ -25,6 +25,7 @@
 typedef struct {
 	uint8_t hr;
 	uint8_t min;
+//	char str[6];
 } timeSwitch_t;
 
 typedef struct {
@@ -39,8 +40,8 @@ typedef struct {
 	float preheatDelta;   
 	float lowDelta;
 	timeSwitch_t timePreheatStart;
-	timeSwitch_t timeOff;
-	timeSwitch_t timeOn;
+	timeSwitch_t timeLow;
+	timeSwitch_t timeNormal;
 
 	bool isCalibrated;
 	float backLight;

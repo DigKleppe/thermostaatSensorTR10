@@ -142,13 +142,9 @@ extern "C" void app_main(void) {
 	httpsReqMssgBox = xQueueCreate(1, sizeof(httpsMssg_t));
 	httpsReqRdyMssgBox = xQueueCreate(1, sizeof(httpsMssg_t));
 
-	// #warning "fixed SSID"
-	//  strcpy( wifiSettings.SSID , ( char *) "Klepnet2");
-	//  strcpy( wifiSettings.pwd , ( char *) "Yellowstone1999");
-
-	// strcpy( wifiSettings.SSID , ( char *) "Steinmeier");
-	// strcpy( wifiSettings.pwd , ( char *) "Welkom12.34!");
-	// saveSettings();
+	#warning "fixed SSID"
+	strcpy( wifiSettings.SSID , ( char *) "Klepnet2");
+	strcpy( wifiSettings.pwd , ( char *) "Yellowstone1999");
 
 	// strcpy( wifiSettings.firmwareVersion , ( char *) "12.34!");
 	// #warning "wifiSettings.firmwareVersion"

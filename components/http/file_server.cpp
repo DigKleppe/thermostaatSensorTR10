@@ -232,7 +232,7 @@ static esp_err_t download_get_handler(httpd_req_t *req) {
 	if (strcmp(filename, "/") == 0)  // klp default
 		strcpy(filename, "/index.html");
 
-//	ESP_LOGE(TAG, "req file: %s", filename);
+	//ESP_LOGE(TAG, "req file: %s", filename);
 
 	set_content_type_from_file(req, filename);
 	/* If name has trailing '/', respond with directory contents */

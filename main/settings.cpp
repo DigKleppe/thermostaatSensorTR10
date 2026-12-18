@@ -32,13 +32,16 @@ const userSettings_t userSettingsDefaults = {{"TR10"},		// moduleName
 											 4.4,		   	// temperatureOffset
 											 0.0,		   	// RHoffset
 											 20.0,		  	// TR10setting
-											 true,			// TR10_On
-											 true,			// autoOff
+											 1,				// TR10_On
+											 1,				// autoOff
 											 1.5,			// preheatDelta
 											 2,				// lowDelta
 											 {2,0},			// timePreheatStart
 											 {16,0},		// timeOff
 											 {20,0},		// timeOn
+											// {"2:00"},		// timePreheatStart
+											// {"16:00"},		// timeLow
+											// {"20:00"},		// timeNormal
 											 false,		   	// isCalibrated
 											 40,		   	// backLight
 											 {0, 0, 0, 0},	// spare

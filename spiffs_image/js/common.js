@@ -95,7 +95,8 @@ function makeSettingsTable(descriptorData, settingsTbl) {
 			cell = document.createElement("td");  // value
 			var input = document.createElement("input");
 			input.value = colls[1];
-			input.setAttribute("type", "number");
+		//	input.setAttribute("type", "number");
+			input.setAttribute("type", typeof (colls[1]));
 			cell.appendChild(input);
 			row.appendChild(cell);
 

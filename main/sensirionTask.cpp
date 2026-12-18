@@ -331,8 +331,7 @@ int printLog(log_t *logToPrint, char *pBuffer) {
 	len = sprintf(pBuffer, "%lu,", logToPrint->timeStamp);
 	len += sprintf(pBuffer + len, "%3.0f,", logToPrint->co2);
 	len += sprintf(pBuffer + len, "%3.2f,", logToPrint->temperature - userSettings.temperatureOffset);
-//	len += sprintf(pBuffer + len, "%3.2f\n", logToPrint->hum - userSettings.RHoffset);
-	len += sprintf(pBuffer + len, "%3.2f\n", logToPrint->hum); // todo 
+	len += sprintf(pBuffer + len, "%3.2f\n", logToPrint->hum - userSettings.RHoffset);
 	return len;
 }
 
