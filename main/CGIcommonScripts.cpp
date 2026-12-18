@@ -24,22 +24,13 @@ extern int pingFailedCntr;
 
 const CGIdesc_t writeVarDescriptorTable[] = {
 	{"Gewenste temperatuur", &userSettings.temperatureSetpoint, FLT, 1},
-	{"Verwarming aan",&userSettings.heatingOn , INT, 1},
-	{"Koeling aan",&userSettings.coolingOn , INT, 1},
+	{"Warmtepomp aan",&userSettings.TR10_On, INT, 1},
 	{NULL, NULL, INT, 1},
 };
 
 const CGIdesc_t advancedWriteVarDescriptorTable[] = {
 	{"Temperatuuroffset", &userSettings.temperatureOffset, FLT, 1},
-	{"Instellingoffset", &userSettings.setpointOffset, FLT, 1},
 	{"RH offset", &userSettings.RHoffset, FLT, 1},
-	{"PID P", &userSettings.PIDp, FLT, 1},
-	{"PID I", &userSettings.PIDi, FLT, 1},
-	{"PID D", &userSettings.PIDd, FLT, 1},
-	{"PID max I", &userSettings.PIDmaxi, FLT, 1},
-	{"PID dTijd", &userSettings.PIDdTime, INT, 1},
-	{"PWM startwaarde", &userSettings.PWMstartVal, INT, 1},
-	{"Laaste IPdigit",&advSettings.fixedIPdigit, INT, 1}, 
 	{NULL, NULL, INT, 1},
 };
 

@@ -87,17 +87,10 @@ MeasScreen::MeasScreen() {
 
 void MeasScreen::setSetpointValue(void) {
 	char str[40];
-	if (!userSettings.coolingOn && !userSettings.heatingOn) {
-		lv_label_set_text(setpointLabel, "Verwarming en koeling uit.");
+	if (!userSettings.TR10_On ) {
+		lv_label_set_text(setpointLabel, "Warmtepomp uit");
 	} else {
-		if (!userSettings.coolingOn && userSettings.heatingOn)
-			strcpy(str, "Verwarming");
-		if (userSettings.coolingOn && !userSettings.heatingOn)
-			strcpy(str, "Koeling");
-		if (userSettings.coolingOn && userSettings.heatingOn)
-			strcpy(str, "Temperatuur");
-
-		sprintf(str + strlen(str), " ingesteld op %2.1f %s.", userSettings.temperatureSetpoint, units[0]);
+		sprintf(str, "Ingesteld op %2.1f %s.", userSettings.temperatureSetpoint, units[0]);
 		lv_label_set_text(setpointLabel, str);
 	}
 }
@@ -118,19 +111,19 @@ void MeasScreen::setStatusLine(const char *text) {
 	}
 }
 
-void MeasScreen::setStatusIndicator(thermostatStatus_t status) {
-	switch (status) {
-	case THERMOSTATOFF:
-		statusIndicator->setSymbol(NULL);
-		break;
-	case HEATING_ON:
-		statusIndicator->setSymbol(HEATERON_SIMBOL);
-		break;
-	case COOLING_ON:
-		statusIndicator->setSymbol(COOLINGON_SYMBOL);
-		break;
-	}
-}
+//void MeasScreen::setStatusIndicator(thermostatStatus_t status) {
+	// switch (status) {
+	// case THERMOSTATOFF:
+	// 	statusIndicator->setSymbol(NULL);
+	// 	break;
+	// case HEATING_ON:
+	// 	statusIndicator->setSymbol(HEATERON_SIMBOL);
+	// 	break;
+	// case COOLING_ON:
+	// 	statusIndicator->setSymbol(COOLINGON_SYMBOL);
+	// 	break;
+	// }
+//}
 
 void MeasScreen::setDisplayValue(int line, int value) { measDisplay[line]->setValue(value); }
 

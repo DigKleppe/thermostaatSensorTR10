@@ -27,16 +27,23 @@ char checkstr[MAX_STRLEN + 1];
 advancedSettings_t advancedSettingsDefaults = {CONFIG_FIXED_LAST_IP_DIGIT, {ADVUSERSETTINGS_CHECKSTR}};
 systemInfo_t systemInfoDefaults = {0, 0, 0, 0, 0, 0, 0, {SYSTEMINFO_CHECKSTR}};
 
-const userSettings_t userSettingsDefaults = {{"TR10"},
-											 21.0,		   // temperatureSetpoint
-											 4.4,		   // temperatureOffset
-											 0.0,		   // RHoffset
-											 20.0,		   // TR10setting
-											 1,			   // TR10_On
-											 false,		   // isCalibrated
-											 40,		   // backLight
-											 {0, 0, 0, 0}, // spare
-											 USERSETTINGS_CHECKSTR};
+const userSettings_t userSettingsDefaults = {{"TR10"},		// moduleName
+											 21.0,		   	// temperatureSetpoint
+											 4.4,		   	// temperatureOffset
+											 0.0,		   	// RHoffset
+											 20.0,		  	// TR10setting
+											 true,			// TR10_On
+											 true,			// autoOff
+											 1.5,			// preheatDelta
+											 2,				// lowDelta
+											 {2,0},			// timePreheatStart
+											 {16,0},		// timeOff
+											 {20,0},		// timeOn
+											 false,		   	// isCalibrated
+											 40,		   	// backLight
+											 {0, 0, 0, 0},	// spare
+											 {USERSETTINGS_CHECKSTR}
+											};
 
 systemInfo_t systemInfo;
 userSettings_t userSettings;

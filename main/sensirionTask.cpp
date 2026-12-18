@@ -13,9 +13,10 @@
 #include "freertos/semphr.h"
 #include "freertos/task.h"
 
+
 #include "CGIcommonScripts.h"
 #include "ClockDisplay.h"
-#include "PID.h"
+#include "TR10.h"
 #include "SCD30.h"
 #include "averager.h"
 #include "cgiScripts.h"
@@ -29,6 +30,7 @@
 
 #include <math.h>
 #include <string.h>
+#include "driver/gpio.h"
 
 #define MAXRETRIES 5
 #define UDPTXPORT 5050
@@ -65,7 +67,6 @@ extern int rssi;
 
 float getTemperature(void) { return lastVal.temperature; }
 const char *getFirmWareVersion();
-void setPWM(int perc);
 
 void testLog(void) {
 	int logTxIdx = 0;
@@ -228,8 +229,7 @@ void sensirionTask(void *pvParameter) {
 				if (lastVal.co2 > 350) {					  // first measurement invalid, reject
 					co2Averager.write(lastVal.co2 * 1000.0);
 					tempAverager.write(lastVal.temperature * 1000.0);
-				//	humAverager.write(lastVal.hum * 1000.0);
-					humAverager.write(PIDsetting * 1000.0);  // todo 
+					humAverager.write(lastVal.hum * 1000.0);
 				}
 			} else {
 				skipFirstReadings--;
@@ -287,7 +287,7 @@ void sensirionTask(void *pvParameter) {
 				avgVal.timeStamp = timeStamp;
 				addToLog(avgVal);			  // add to cyclic log buffer
 				
-				updatePID(avgVal.temperature - userSettings.temperatureOffset);
+				setTR10temperature(avgVal.temperature - userSettings.temperatureOffset); // send to TR10
 
 				lastminute = timeinfo.tm_min; // every minute
 				if (userSettings.isCalibrated && (avgVal.co2 < 400)) {
@@ -367,8 +367,6 @@ int getInfoValuesScript(char *pBuffer, int count) {
 		scriptState++;
 		len = sprintf(pBuffer, "%s,%1.1f\n", "Temperatuur offset", userSettings.temperatureOffset);
 		len += sprintf(pBuffer + len, "%s,%1.1f\n", "RH offset", userSettings.RHoffset);
-		len += sprintf(pBuffer + len, "%s,%1.1f\n", "PID", PIDsetting);
-		len += sprintf(pBuffer + len, "%s,%1.2f\n", "PIDdiff", PIDdiff);
 		len += sprintf(pBuffer + len, "%s,%d\n", "RSSI", rssi);
 #ifdef USE_OTA
 		len += sprintf(pBuffer + len, "%s,%s\n", "Firmwareversie", wifiSettings.firmwareVersion);

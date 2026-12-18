@@ -22,6 +22,10 @@
 #define ADVUSERSETTINGS_CHECKSTR 	"TR101"
 #define SYSTEMINFO_CHECKSTR			"TR101"
 
+typedef struct {
+	uint8_t hr;
+	uint8_t min;
+} timeSwitch_t;
 
 typedef struct {
 	char moduleName[MAX_STRLEN+1];
@@ -30,12 +34,17 @@ typedef struct {
 	float RHoffset;
 	float TR10setting;
 	bool TR10_On;
+
+	bool autoOff;	
+	float preheatDelta;   
+	float lowDelta;
+	timeSwitch_t timePreheatStart;
+	timeSwitch_t timeOff;
+	timeSwitch_t timeOn;
+
 	bool isCalibrated;
 	float backLight;
-	uint32_t spare1;
-	uint32_t spare2;
-	uint32_t spare3;
-	uint32_t spare4;
+	uint32_t spare[4];
 	char checkstr[MAX_STRLEN+1];
 }userSettings_t;    
 

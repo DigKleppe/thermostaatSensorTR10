@@ -25,7 +25,7 @@
 
 //const char *cbText[NR_CHECKBOXES] = {"Verwarming", "Koeling"};
 const char *cbText[NR_CHECKBOXES] = {"Warmptepomp" }; 
-const bool *cbVar[NR_CHECKBOXES] = {&userSettings.heatingOn }; // &userSettings.coolingOn};
+const bool *cbVar[NR_CHECKBOXES] = {&userSettings.TR10_On}; // &userSettings.coolingOn};
 
 const SpinBoxDescr_t settingsScreenDescr[] = {{
 												  .name = "Gewenste temperatuur:",
@@ -63,7 +63,7 @@ void MainScreen::event_handler(lv_event_t *e) {
 		const char *state = lv_obj_get_state(obj) & LV_STATE_CHECKED ? "Checked" : "Unchecked";
 		LV_LOG_USER("%s: %s", txt, state);
 		//	if (obj == cb[CBHEATING]) {
-		if ((void *)obj->user_data == (void *)&userSettings.heatingOn) {
+		if ((void *)obj->user_data == (void *)&userSettings.TR10_On) {
 			if (lv_obj_get_state(obj) & LV_STATE_CHECKED)
 				lv_checkbox_set_text(obj, "Warmtepomp aan");
 			else
@@ -139,7 +139,7 @@ void MainScreen::update(void) {
 		n++;
 	} while (n < NR_SPINBOXES);
 
-	if (userSettings.heatingOn) {
+	if (userSettings.TR10_On) {
 		lv_obj_add_state(cb[CBHEATING], LV_STATE_CHECKED);
 		lv_checkbox_set_text(cb[CBHEATING], "Warmtepomp aan");
 	} else {

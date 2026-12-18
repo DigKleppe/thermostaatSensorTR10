@@ -25,7 +25,7 @@
 #include "StatusLine.h"
 #include "VerticalSpinbox.h"
 
-#include "PID.h"
+#include "TR10.h"
 
 #define NR_ITEMS 3
 
@@ -41,7 +41,7 @@ public:
 	void setDisplayValue(int line, float value);
 	void setDisplayValue(int line, int value);
 	void setValueAndName(int line, const char *value, const char *name);
-	void setStatusIndicator(thermostatStatus_t);
+	void setStatusIndicator(tr10Status_t);
 	void setStatusLine(const char *text);
 	void setClockDisplayText(const char *text);
 	void setClockDisplayOutsideTemp(const char *text);

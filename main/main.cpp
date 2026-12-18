@@ -3,11 +3,6 @@
 #include "lv_port.h"
 #include <stdio.h>
 
-#include "demos/lv_demos.h"
-
-#include "KNMItask.h"
-#include "PID.h"
-#include "clockTask.h"
 #include "driver/gpio.h"
 #include "driver/i2c_master.h"
 #include "esp_check.h"
@@ -17,10 +12,12 @@
 #include "esp_rom_sys.h"
 #include "esp_system.h"
 #include "freertos/FreeRTOS.h"
-
-#include "PID.h"
-#include "autoCalTask.h"
 #include "freertos/task.h"
+
+#include "KNMItask.h"
+#include "TR10.h"
+#include "autoCalTask.h"
+#include "clockTask.h"
 #include "guiTask.h"
 #include "httpsReadFile.h"
 #include "i2c.h"
@@ -66,7 +63,7 @@ TaskHandle_t KNMItaskh;
 TaskHandle_t udpTaskh;
 TaskHandle_t clockTaskh;
 TaskHandle_t httpTaskh;
-TaskHandle_t PWMTaskh;
+TaskHandle_t TR10Taskh;
 
 void sensirionTask(void *pvParameter);
 
@@ -82,11 +79,10 @@ void esp_task_wdt_isr_user_handler(void) { esp_restart(); }
 #define MAXBL 99
 #define MINBL 12
 
-#define SDA_PIN GPIO_NUM_45 //  SCD30 
-#define SCL_PIN GPIO_NUM_46 // 
-#define TEMPSENSOROUT	GPIO_NUM_46 // 
-#define ANALOGOUT	GPIO_NUM_46 // 
-
+#define SDA_PIN GPIO_NUM_45		  //  SCD30
+#define SCL_PIN GPIO_NUM_46		  //
+#define TEMPSENSOROUT GPIO_NUM_46 //
+#define ANALOGOUT GPIO_NUM_46	  //
 
 void setBacklight(int value) { // 5-100
 	float perc = MINBL + (value - 5) * (MAXBL / 100.0);
@@ -111,7 +107,7 @@ extern "C" void app_main(void) {
 	int LVGLtimeOut = LVGLTIMEOUT;
 	resetReason = (int)esp_reset_reason();
 
-	i2c_master_bus_init(SDA_PIN, SCL_PIN, I2C_NUM_1); // second port for SCD30 
+	i2c_master_bus_init(SDA_PIN, SCL_PIN, I2C_NUM_1); // second port for SCD30
 
 	// gpio_set_direction (RS485DE_PIN,
 	//                     GPIO_MODE_OUTPUT); // outputs to optocoupler
@@ -158,44 +154,16 @@ extern "C" void app_main(void) {
 	// #warning "wifiSettings.firmwareVersion"
 
 	wifiConnect();
-
 	xTaskCreate(clockTask, "clock", 3 * 1024, NULL, 0,
 				&clockTaskh); // wait 5 seconds for time
+
+	PWMoutputInit(); // TR10 interface
 
 #ifndef NODISPLAY
 
 	i2c_master_bus_handle_t i2c_bus_handle = bsp_i2c_init();
 	initLCDandTouch(i2c_bus_handle);
-
-	//bsp_display_lock(0);
-	//lv_demo_widgets();
-
-	
 	bsp_display_lock(0);
-
-
-    // /* Create a label using a built-in Montserrat font */
-    // lv_obj_t * title = lv_label_create(lv_scr_act());
-    // lv_label_set_text(title, "LVGL ");
-    // lv_obj_set_style_text_font(title, &lv_font_montserrat_48, LV_PART_MAIN);
-    // lv_obj_align(title, LV_ALIGN_TOP_MID, 0, 20);
-
-    // /* Add a built-in FontAwesome symbol + text on a second label */
-    // lv_obj_t * status = lv_label_create(lv_scr_act());
-    // lv_label_set_text(status, LV_SYMBOL_OK " Ready");
-    // lv_obj_set_style_text_font(status, &lv_font_montserrat_20, LV_PART_MAIN);
-    // lv_obj_align(status, LV_ALIGN_CENTER, 0, 10);
-
-    // /* Reuse a style across multiple objects */
-    // static lv_style_t note_style;
-    // lv_style_init(&note_style);
-    // lv_style_set_text_font(&note_style, &lv_font_montserrat_14);
-
-    // lv_obj_t * note = lv_label_create(lv_scr_act());
-    // lv_label_set_text(note, "Enable LV_FONT_MONTSERRAT_* in lv_conf.h");
-    // lv_obj_add_style(note, &note_style, LV_PART_MAIN);
-    // lv_obj_align(note, LV_ALIGN_BOTTOM_MID, 0, -20);
-
 
 	xTaskCreatePinnedToCore(guiTask, "guiTask", 4 * 1024, NULL, 2, &guiTaskh, 1);
 	vTaskDelay(100);
@@ -208,7 +176,7 @@ extern "C" void app_main(void) {
 	xTaskCreate(autoCalTask, "autoCalTask", 3 * 1024, NULL, 0, &autocalTaskh);
 	xTaskCreate(updTransmitTask, "udptx", 3 * 1024, NULL, 0, &udpTaskh);
 	xTaskCreate(KNMItask, "KMNItask", 3 * 1024, NULL, 0, &KNMItaskh);
-	xTaskCreate(PWMTask, "PWMTask", 2 * 1024, NULL, 0, &PWMTaskh);
+	xTaskCreate(TR10Task, "TR10Task", 2 * 1024, NULL, 0, &TR10Taskh);
 
 	while (1) {
 		vTaskDelay(200 / portTICK_PERIOD_MS);
