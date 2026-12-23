@@ -9,8 +9,8 @@
 #define MAIN_INCLUDE_TR10_H_
 
 void PWMoutputInit(void);
-void setTR10temperature ( float temperature);
 void TR10Task( void * parameters);
+void updateTR10(float temperature);
 
 typedef enum { TR10_OFF, TR10_ON } tr10Status_t;
 

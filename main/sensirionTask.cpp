@@ -223,10 +223,10 @@ void sensirionTask(void *pvParameter) {
 		if (!sensirionError && (airSensor.readMeasurement() == ESP_OK)) {
 			sensirionTimeoutTimer = SCD30_TIMEOUT;
 			lastVal.co2 = airSensor.getCO2();
-			lastVal.temperature = airSensor.getTemperature(); //- userSettings.temperatureOffset;
-			lastVal.hum = airSensor.getHumidity();			  //-userSettings.CO2offset;
+			lastVal.temperature = airSensor.getTemperature(); 
+			lastVal.hum = airSensor.getHumidity();			  
 			if (skipFirstReadings == 0) {					  // firstReadings Co2 often wrong
-				if (lastVal.co2 > 350) {					  // first measurement invalid, reject
+				if (lastVal.co2 > 350) {					  
 					co2Averager.write(lastVal.co2 * 1000.0);
 					tempAverager.write(lastVal.temperature * 1000.0);
 					humAverager.write(lastVal.hum * 1000.0);
@@ -235,7 +235,9 @@ void sensirionTask(void *pvParameter) {
 				skipFirstReadings--;
 				lastVal.co2 = 9999;
 			}
-		//	updatePID(lastVal.temperature - userSettings.temperatureOffset);
+		 
+			updateTR10(lastVal.temperature - userSettings.temperatureOffset); // send to TR10
+
 			for (int n = 0; n < NR_SENSORVALUES; n++) {
 				displayMssg.line = n;
 				displayMssg.str1 = displayStr[n];
@@ -287,7 +289,7 @@ void sensirionTask(void *pvParameter) {
 				avgVal.timeStamp = timeStamp;
 				addToLog(avgVal);			  // add to cyclic log buffer
 				
-				setTR10temperature(avgVal.temperature - userSettings.temperatureOffset); // send to TR10
+		//		updateTR10(lastVal.temperature - userSettings.temperatureOffset); // send to TR10
 
 				lastminute = timeinfo.tm_min; // every minute
 				if (userSettings.isCalibrated && (avgVal.co2 < 400)) {

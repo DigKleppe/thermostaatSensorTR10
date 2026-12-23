@@ -65,7 +65,7 @@ StatusLine::StatusLine(lv_obj_t * parent) {
 //	lv_label_set_long_mode(statusLine,LV_LABEL_LONG_CROP);
 	lv_obj_add_style(statusLine, &statusLineStyle,0);
 	memset( text,'8' , MAXCHARS);
-	text[MAXCHARS+1]= 0;
+	text[MAXCHARS]= 0;
 	lv_label_set_text(statusLine,text);
 
     lv_obj_set_size(statusLine, LV_HOR_RES_MAX, 40);

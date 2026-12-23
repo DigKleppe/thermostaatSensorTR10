@@ -33,7 +33,8 @@
 #endif
 
 // #define NODISPLAY
-//  #define PRINTSTACK
+
+#define PRINTSTACK
 
 extern uint32_t LVGLcheckCntr; // esp_lvgl_port_disp.c
 #define LVGLTIMEOUT 5 * 60	   // seconds
@@ -142,9 +143,9 @@ extern "C" void app_main(void) {
 	httpsReqMssgBox = xQueueCreate(1, sizeof(httpsMssg_t));
 	httpsReqRdyMssgBox = xQueueCreate(1, sizeof(httpsMssg_t));
 
-	#warning "fixed SSID"
-	strcpy( wifiSettings.SSID , ( char *) "Klepnet2");
-	strcpy( wifiSettings.pwd , ( char *) "Yellowstone1999");
+	// #warning "fixed SSID"
+	// strcpy( wifiSettings.SSID , ( char *) "Klepnet2");
+	// strcpy( wifiSettings.pwd , ( char *) "Yellowstone1999");
 
 	// strcpy( wifiSettings.firmwareVersion , ( char *) "12.34!");
 	// #warning "wifiSettings.firmwareVersion"
@@ -153,7 +154,7 @@ extern "C" void app_main(void) {
 	xTaskCreate(clockTask, "clock", 3 * 1024, NULL, 0,
 				&clockTaskh); // wait 5 seconds for time
 
-	PWMoutputInit(); // TR10 interface
+
 
 #ifndef NODISPLAY
 

@@ -23,9 +23,6 @@
 #ifdef USE_OTA
 static const char *TAG = "updateSPIFFSTask";
 
-extern const char server_root_cert_pem_start[] asm("_binary_ca_cert_pem_start");
-extern const char server_root_cert_pem_end[] asm("_binary_ca_cert_pem_end");
-
 void updateSpiffsTask(void *pvParameter) {
 	esp_err_t err;
 	size_t binary_file_length = 0;

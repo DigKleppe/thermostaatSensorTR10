@@ -27,26 +27,25 @@ char checkstr[MAX_STRLEN + 1];
 advancedSettings_t advancedSettingsDefaults = {CONFIG_FIXED_LAST_IP_DIGIT, {ADVUSERSETTINGS_CHECKSTR}};
 systemInfo_t systemInfoDefaults = {0, 0, 0, 0, 0, 0, 0, {SYSTEMINFO_CHECKSTR}};
 
-const userSettings_t userSettingsDefaults = {{"TR10"},		// moduleName
-											 21.0,		   	// temperatureSetpoint
-											 4.4,		   	// temperatureOffset
-											 0.0,		   	// RHoffset
-											 20.0,		  	// TR10setting
-											 1,				// TR10_On
-											 1,				// autoOff
-											 1.5,			// preheatDelta
-											 2,				// lowDelta
-											 {2,0},			// timePreheatStart
-											 {16,0},		// timeOff
-											 {20,0},		// timeOn
-											// {"2:00"},		// timePreheatStart
-											// {"16:00"},		// timeLow
-											// {"20:00"},		// timeNormal
-											 false,		   	// isCalibrated
-											 40,		   	// backLight
-											 {0, 0, 0, 0},	// spare
-											 {USERSETTINGS_CHECKSTR}
-											};
+const userSettings_t userSettingsDefaults = {{"TR10"},	   // moduleName
+											 21.0,		   // temperatureSetpoint
+											 4.4,		   // temperatureOffset
+											 0.0,		   // RHoffset
+											 20.0,		   // TR10setting
+											 1,			   // TR10_On
+											 1,			   // autoOff
+											 1.5,		   // preheatDelta
+											 2,			   // lowDelta
+											 {2, 0},	   // timePreheatStart
+											 {16, 0},	   // timeOff
+											 {20, 0},	   // timeOn
+														   // {"2:00"},		// timePreheatStart
+														   // {"16:00"},		// timeLow
+														   // {"20:00"},		// timeNormal
+											 false,		   // isCalibrated
+											 40,		   // backLight
+											 {0, 0, 0, 0}, // spare
+											 {USERSETTINGS_CHECKSTR}};
 
 systemInfo_t systemInfo;
 userSettings_t userSettings;
@@ -96,21 +95,21 @@ esp_err_t loadSettings() {
 		ESP_LOGE(TAG, "Error (%s) opening NVS handle!", esp_err_to_name(err));
 	} else {
 		len = sizeof(userSettings_t);
+		ESP_LOGI(TAG, "reading userSettings");
 		err = nvs_get_blob(my_handle, "userSettings", (void *)&userSettings, &len);
 		if (err == ESP_OK) {
 			if (strncmp(userSettings.checkstr, USERSETTINGS_CHECKSTR, strlen(USERSETTINGS_CHECKSTR)) != 0) {
 				err = ESP_ERR_NVS_NOT_INITIALIZED;
+			} else {
+				ESP_LOGI(TAG, "reading settings");
+				len = sizeof(wifiSettings_t);
+				err |= nvs_get_blob(my_handle, "WifiSettings", (void *)&wifiSettings, &len);
+				len = sizeof(advancedSettings_t);
+				err |= nvs_get_blob(my_handle, "advSettings", (void *)&advSettings, &len);
+				len = sizeof(systemInfo_t);
+				err |= nvs_get_blob(my_handle, "systemInfo", (void *)&systemInfo, &len);
 			}
-		} else {
-			ESP_LOGI(TAG, "reading settings");
-			len = sizeof(wifiSettings_t);
-			err |= nvs_get_blob(my_handle, "WifiSettings", (void *)&wifiSettings, &len);
-			len = sizeof(advancedSettings_t);
-			err |= nvs_get_blob(my_handle, "advSettings", (void *)&advSettings, &len);
-			len = sizeof(systemInfo_t);
-			err |= nvs_get_blob(my_handle, "systemInfo", (void *)&systemInfo, &len);
 		}
-
 		switch (err) {
 		case ESP_OK:
 			ESP_LOGI(TAG, "SSID: %s PWD: %s", wifiSettings.SSID, wifiSettings.pwd);

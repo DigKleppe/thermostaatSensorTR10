@@ -27,9 +27,6 @@
 // #define DOWNLOAD_ONLY
 
 static uint8_t ota_write_data[BUFFSIZE];
-
-extern const char server_root_cert_pem_start[] asm("_binary_ca_cert_pem_start");
-
 static const char *TAG = "updateFirmwareTask";
 
 void updateFirmwareTask(void *pvParameter) {
@@ -43,6 +40,7 @@ void updateFirmwareTask(void *pvParameter) {
 	bool image_header_was_checked = false;
 	int data_read;
 	int block = 0;
+	TaskHandle_t httpsGetRequestTaskh = NULL;
 
 	ESP_LOGI(TAG, "Starting updateFirmwareTask");
 
@@ -103,7 +101,16 @@ void updateFirmwareTask(void *pvParameter) {
 
 	ESP_LOGI(TAG, "Writing to partition subtype %d at offset 0x%" PRIx32, update_partition->subtype, update_partition->address);
 
-	xTaskCreate(&httpsGetRequestTask, "httpsGetRequestTask", 8192, (void *)&httpsRegParams, 5, NULL);
+	ESP_LOGI(TAG, "Starting httpsGetRequestTask");
+
+	xTaskCreate(&httpsGetRequestTask, "httpsGetRequestTask", 8192, (void *)&httpsRegParams, 5, &httpsGetRequestTaskh);
+
+ 	if ( httpsGetRequestTaskh ==NULL) {
+		ESP_LOGE(TAG, "Creating httpsGetRequestTask failed");
+		updateStatus = UPDATE_ERROR;
+		vTaskDelete( NULL);
+	}
+
 	vTaskDelay(10);
 
 	while (!rdy && (err == ESP_OK)) {
