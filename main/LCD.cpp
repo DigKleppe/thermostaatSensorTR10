@@ -57,7 +57,7 @@ void touchpad_read(lv_indev_drv_t *indev_drv, lv_indev_data_t *data)
         last_x = touch_data.coords[0].x;
         last_y = touch_data.coords[0].y;
         data->state = LV_INDEV_STATE_PR;
-        printf("x: %d, y: %d\n", last_x, last_y);
+     //   printf("x: %d, y: %d\n", last_x, last_y);
     }
     else
     {

@@ -368,6 +368,7 @@ int getInfoValuesScript(char *pBuffer, int count) {
 		scriptState++;
 		len = sprintf(pBuffer, "%s,%1.1f\n", "Temperatuur offset", userSettings.temperatureOffset);
 		len += sprintf(pBuffer + len, "%s,%1.1f\n", "RH offset", userSettings.RHoffset);
+		len += sprintf(pBuffer + len, "%s,%1.1f\n", "TR10 offset", userSettings.TR10offset);
 		len += sprintf(pBuffer + len, "%s,%d\n", "RSSI", rssi);
 #ifdef USE_OTA
 		len += sprintf(pBuffer + len, "%s,%s\n", "Firmwareversie", wifiSettings.firmwareVersion);

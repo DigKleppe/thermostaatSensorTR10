@@ -17,7 +17,7 @@
 
 
 #define MAX_STRLEN 32
-#define USERSETTINGS_CHECKSTR 		"TR101a"
+#define USERSETTINGS_CHECKSTR 		"TR101"
 #define CALCHECKSTR  				"TR101"
 #define ADVUSERSETTINGS_CHECKSTR 	"TR101"
 #define SYSTEMINFO_CHECKSTR			"TR101"
@@ -33,6 +33,7 @@ typedef struct {
 	float temperatureSetpoint;
 	float temperatureOffset;
 	float RHoffset;
+	float TR10offset;
 	float TR10setting;
 	bool TR10_On;
 

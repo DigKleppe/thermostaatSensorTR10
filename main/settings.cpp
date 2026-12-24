@@ -27,10 +27,11 @@ char checkstr[MAX_STRLEN + 1];
 advancedSettings_t advancedSettingsDefaults = {CONFIG_FIXED_LAST_IP_DIGIT, {ADVUSERSETTINGS_CHECKSTR}};
 systemInfo_t systemInfoDefaults = {0, 0, 0, 0, 0, 0, 0, {SYSTEMINFO_CHECKSTR}};
 
-const userSettings_t userSettingsDefaults = {{"TR10"},	   // moduleName
-											 21.0,		   // temperatureSetpoint
-											 4.4,		   // temperatureOffset
-											 0.0,		   // RHoffset
+const userSettings_t userSettingsDefaults = {{"TR10"},		// moduleName
+											 21.0,		   	// temperatureSetpoint
+											 4.4,		   	// temperatureOffset
+											 0.0,		   	// RHoffset
+											 0.0,			// TR10offset		
 											 20.0,		   // TR10setting
 											 1,			   // TR10_On
 											 1,			   // autoOff

@@ -34,11 +34,10 @@ const CGIdesc_t writeVarDescriptorTable[] = {
 };
 
 const CGIdesc_t advancedWriteVarDescriptorTable[] = {
-
 	{"Temperatuuroffset", &userSettings.temperatureOffset, FLT, 1},
 	{"RH offset", &userSettings.RHoffset, FLT, 1},
+	{"TR10 offset", &userSettings.TR10offset, FLT, 1},
 	{"Instelling op TR10", &userSettings.TR10setting, FLT, 1},
-
 	{NULL, NULL, INT, 1},
 };
 

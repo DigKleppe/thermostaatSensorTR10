@@ -102,7 +102,7 @@ void TR10_Off(void) {
 
 void updateTR10(float temperature) {
 	float delta = userSettings.temperatureSetpoint - userSettings.TR10setting - preheatOffset + lowOffset;
-	setTR10temperature(temperature - delta);
+	setTR10temperature(temperature - delta - userSettings.TR10offset);
 }
 
 void TR10Task(void *parameters) {
@@ -110,11 +110,11 @@ void TR10Task(void *parameters) {
 	int now, highpoint, lowpoint, normalpoint;
 	struct tm timeinfo;
 	bool foundPoint = false;
-	
+
 	PWMoutputInit();
 
 	do {
-		if ( userSettings.TR10_On)
+		if (userSettings.TR10_On)
 			TR10_On(); // potmeter
 		else
 			TR10_Off();
@@ -150,6 +150,6 @@ void TR10Task(void *parameters) {
 			preheatOffset = 0;
 		}
 
-		vTaskDelay(1000/portTICK_PERIOD_MS);
+		vTaskDelay(1000 / portTICK_PERIOD_MS);
 	} while (1);
 }

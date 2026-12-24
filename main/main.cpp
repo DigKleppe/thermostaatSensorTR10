@@ -34,7 +34,7 @@
 
 // #define NODISPLAY
 
-#define PRINTSTACK
+//#define PRINTSTACK
 
 extern uint32_t LVGLcheckCntr; // esp_lvgl_port_disp.c
 #define LVGLTIMEOUT 5 * 60	   // seconds
